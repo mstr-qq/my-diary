@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { useTasksStore } from '../../store/tasksStore';
 import { TaskItem } from './TaskItem';
 import type { Task } from '../../types';
 

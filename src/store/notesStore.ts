@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Note } from '../types';
 
 interface NotesState {
   notes: Record<string, string>; // Храним заметку как { "2026-12-31": "Текст заметки" }

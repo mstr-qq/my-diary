@@ -127,7 +127,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
     }
   },
 
-  moveToTomorrow: async (id, currentDate) => {
+  moveToTomorrow: async (id) => {
     // Вычисляем завтрашнюю дату в формате YYYY-MM-DD
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
