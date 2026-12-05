@@ -34,3 +34,10 @@ export interface User {
   email: string;
   name?: string;
 }
+
+export interface Note {
+  id: string;
+  content: string;
+  date: string; // YYYY-MM-DD
+  createdAt: string;
+}

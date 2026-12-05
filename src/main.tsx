@@ -1,10 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { registerSW } from 'virtual:pwa-register';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './app/App'; // <--- Импорт из папки app
+import './index.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+// Регистрация PWA (если настроено)
+if ('serviceWorker' in navigator) {
+  registerSW({ immediate: true });
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
     <App />
-  </StrictMode>,
-)
+  </React.StrictMode>
+);
