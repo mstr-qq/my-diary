@@ -8,6 +8,8 @@ interface UiState {
   toggleTheme: () => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
+  selectedDate: string;
+  setSelectedDate: (date: string) => void;
 }
 
 export const useUiStore = create<UiState>()(
@@ -16,25 +18,20 @@ export const useUiStore = create<UiState>()(
       theme: 'light',
       toggleTheme: () => set((state) => {
         const newTheme = state.theme === 'light' ? 'dark' : 'light';
-        // Управляем классом на html-теге
-        if (newTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
+        if (newTheme === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
         return { theme: newTheme };
       }),
       searchQuery: '',
       setSearchQuery: (query) => set({ searchQuery: query }),
+      selectedDate: new Date().toISOString().split('T')[0],
+      setSelectedDate: (date) => set({ selectedDate: date }),
     }),
     {
       name: 'diary-theme',
-      partialize: (state) => ({ theme: state.theme }), // Сохраняем только тему
+      partialize: (state) => ({ theme: state.theme }),
       onRehydrateStorage: () => (state) => {
-        // При загрузке страницы применяем сохраненную тему
-        if (state?.theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        if (state?.theme === 'dark') document.documentElement.classList.add('dark');
       }
     }
   )

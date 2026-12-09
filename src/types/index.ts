@@ -10,7 +10,8 @@ export interface Task {
   title: string;        // текст задачи
   notes?: string;       // дополнительные заметки (опционально)
   status: TaskStatus;   // текущий статус
-  priority: Priority;   // приоритет
+  priority: Priority; // приоритет
+  description?: string;
   tags: string[];       // теги без решётки, например ["семья", "работа"]
   dueDate?: string;     // дата в формате ISO "2025-12-06"
   dueTime?: string;     // время "15:00"

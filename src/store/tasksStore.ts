@@ -10,7 +10,7 @@ interface TasksState {
   toggleTask: (id: string, currentStatus: TaskStatus) => Promise<void>;
   deleteTask: (id: string) => Promise<void>;
   updateTask: (id: string, updates: Partial<Task>) => Promise<void>;
-  moveToTomorrow: (id: string, currentDate: string | undefined) => Promise<void>;
+  moveToTomorrow: (id: string) => Promise<void>;
 }
 
 export const useTasksStore = create<TasksState>((set, get) => ({
@@ -34,6 +34,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
       const mappedTasks: Task[] = data.map((dbTask) => ({
         id: dbTask.id,
         title: dbTask.title,
+        description: dbTask.description || undefined, // <-- Добавили
         status: dbTask.status as TaskStatus,
         priority: dbTask.priority as Priority,
         tags: dbTask.tags || [],
@@ -58,6 +59,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
         {
           user_id: user.id,
           title: taskData.title,
+          description: taskData.description, // <-- Добавили
           priority: taskData.priority,
           tags: taskData.tags,
           due_date: taskData.dueDate,
@@ -72,10 +74,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
       console.error('Ошибка добавления:', error);
       return;
     }
-
-    if (data) {
-      get().fetchTasks();
-    }
+    if (data) get().fetchTasks();
   },
 
   toggleTask: async (id, currentStatus) => {
@@ -83,9 +82,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
     const completedAt = newStatus === 'done' ? new Date().toISOString() : null;
 
     set((state) => ({
-      tasks: state.tasks.map((t) =>
-        t.id === id ? { ...t, status: newStatus, completedAt: completedAt || undefined } : t
-      ),
+      tasks: state.tasks.map((t) => t.id === id ? { ...t, status: newStatus, completedAt: completedAt || undefined } : t),
     }));
 
     const { error } = await supabase
@@ -117,7 +114,10 @@ export const useTasksStore = create<TasksState>((set, get) => ({
       .from('tasks')
       .update({
         title: updates.title,
+        description: updates.description, // <-- Добавили
         priority: updates.priority,
+        due_date: updates.dueDate,
+        due_time: updates.dueTime,
       })
       .eq('id', id);
 
@@ -128,16 +128,12 @@ export const useTasksStore = create<TasksState>((set, get) => ({
   },
 
   moveToTomorrow: async (id) => {
-    // Вычисляем завтрашнюю дату в формате YYYY-MM-DD
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const tomorrowStr = tomorrow.toISOString().split('T')[0];
 
-    // Оптимистичное обновление
     set((state) => ({
-      tasks: state.tasks.map((t) => 
-        t.id === id ? { ...t, dueDate: tomorrowStr } : t
-      ),
+      tasks: state.tasks.map((t) => t.id === id ? { ...t, dueDate: tomorrowStr } : t),
     }));
 
     const { error } = await supabase

@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import TodayPage from '../pages/TodayPage';
-import InboxPage from '../pages/InboxPage';
-import AllTasksPage from '../pages/AllTasksPage';
+import CalendarPage from '../pages/CalendarPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
@@ -16,17 +15,14 @@ export function AppRouter() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        {/* Защищенные страницы (только для авторизованных) */}
+        {/* Защищенные страницы */}
         <Route element={<ProtectedRoute />}>
-          {/* Общий Layout для всех внутренних страниц */}
           <Route element={<AppLayout />}>
             <Route path="/" element={<TodayPage />} />
-            <Route path="/inbox" element={<InboxPage />} />
-            <Route path="/all" element={<AllTasksPage />} />
+            <Route path="/calendar" element={<CalendarPage />} />
           </Route>
         </Route>
 
-        {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
