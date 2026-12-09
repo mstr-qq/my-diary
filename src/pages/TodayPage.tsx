@@ -1,9 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
-import { useTasksStore } from '../store/tasksStore';
-import { format, addDays, isToday, isTomorrow } from 'date-fns';
+import { addDays, format, isToday, isTomorrow } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { sortTasks } from '../utils/tasks';
+import { useRef, useState } from 'react';
 import { TaskItem } from '../components/task/TaskItem';
+import { useTasksStore } from '../store/tasksStore';
+import { sortTasks } from '../utils/tasks';
 
 export default function TodayPage() {
   const tasks = useTasksStore((state) => state.tasks);
