@@ -1,5 +1,5 @@
 import { addDays, nextMonday, nextTuesday, nextWednesday, nextThursday, nextFriday, nextSaturday, nextSunday, format, isValid, parse } from 'date-fns';
-import type { ParsedInput, Priority } from '../types';
+import type { ParsedInput} from '../types';
 
 const TAG_REGEX = /#([\wа-яё-]+)/gi;
 
