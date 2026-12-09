@@ -1,11 +1,11 @@
-import { useState, useRef } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { useTasksStore } from '../../store/tasksStore';
-import { parseInput } from '../../services/parser';
-import type { Priority } from '../../types';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { useRef, useState } from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import { parseInput } from '../../services/parser';
+import { useTasksStore } from '../../store/tasksStore';
+import type { Priority } from '../../types';
 
 const PRIORITY_COLORS: Record<Priority, string> = {
   low: 'bg-emerald-500/90 shadow-emerald-500/30', medium: 'bg-amber-500/90 shadow-amber-500/30', high: 'bg-red-500/90 shadow-red-500/30',
@@ -55,7 +55,7 @@ export function QuickAdd() {
           ref={inputRef}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Например: Пары 9:50-15:20 в пятницу #учеба"
+          placeholder="Например: Важные дела в 9:50-15:20 в пятницу #на_деловом"
           onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
           className="flex-1 min-w-0 w-full py-2 bg-transparent border-none outline-none text-base placeholder-gray-500 dark:placeholder-gray-400"
         />
