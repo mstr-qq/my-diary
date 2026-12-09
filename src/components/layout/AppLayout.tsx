@@ -15,27 +15,30 @@ export function AppLayout() {
   ];
 
   return (
-    <div className="max-w-2xl mx-auto p-3 sm:p-5 min-h-screen flex flex-col w-full">
-      <header className="flex justify-between items-center mb-4 sm:mb-6 w-full">
-        <h1 className="text-xl sm:text-2xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600">
+    // h-[100dvh] — динамическая высота (учитывает панели браузера на iOS/Android)
+    <div className="max-w-2xl mx-auto h-[100dvh] flex flex-col w-full px-3 sm:px-5 pt-4">
+      
+      <header className="flex justify-between items-center mb-4 shrink-0">
+        <h1 className="text-2xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
           Daily.
         </h1>
         
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button onClick={toggleTheme} className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-gray-800 shadow-sm flex items-center justify-center hover:scale-105 transition-transform text-sm">
+        <div className="flex items-center gap-2">
+          <button onClick={toggleTheme} className="w-9 h-9 rounded-full bg-white/70 dark:bg-gray-800/70 backdrop-blur-md shadow-sm flex items-center justify-center hover:scale-105 transition-transform border border-white/40 dark:border-gray-700/50">
             {theme === 'light' ? '🌙' : '☀️'}
           </button>
           {user && (
-            <button onClick={logout} className="text-xs font-medium text-gray-500 hover:text-gray-900 dark:hover:text-gray-300">
+            <button onClick={logout} className="text-xs font-semibold text-gray-500 hover:text-gray-900 dark:hover:text-gray-300 bg-white/50 dark:bg-gray-800/50 px-3 py-2 rounded-xl backdrop-blur-md">
               Выйти
             </button>
           )}
         </div>
       </header>
 
-      <div className="mb-3 sm:mb-4 w-full"><QuickAdd /></div>
+      <div className="mb-3 shrink-0"><QuickAdd /></div>
 
-      <nav className="flex gap-1 mb-4 sm:mb-6 p-1 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md rounded-xl shadow-sm border border-gray-200/50 dark:border-gray-700/50 sticky top-2 z-20 w-full">
+      {/* Эффект стекла для навигации */}
+      <nav className="flex gap-1 mb-4 p-1 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/50 dark:border-gray-700/50 shrink-0">
         {tabs.map((tab) => {
           const isActive = location.pathname === tab.path;
           return (
@@ -43,9 +46,9 @@ export function AppLayout() {
               key={tab.path}
               onClick={() => navigate(tab.path)}
               className={`
-                flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-300 truncate
+                flex-1 py-2.5 rounded-xl text-sm font-bold transition-all duration-300
                 ${isActive 
-                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' 
+                  ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm' 
                   : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'}
               `}
             >
@@ -55,8 +58,9 @@ export function AppLayout() {
         })}
       </nav>
 
-      <main className="flex-1 flex flex-col w-full min-h-0">
-        <div key={location.pathname} className="animate-in flex-1 w-full">
+      {/* Контент занимает оставшееся место и скроллится внутри */}
+      <main className="flex-1 overflow-hidden relative">
+        <div key={location.pathname} className="animate-in h-full">
           <Outlet />
         </div>
       </main>

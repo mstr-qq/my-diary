@@ -1,109 +1,109 @@
 @import "tailwindcss";
 
 /* Подключаем шрифт Inter */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-/* Настройка темной темы через класс .dark (по умолчанию Tailwind v4 использует prefers-color-scheme, мы переопределяем на класс) */
+/* Настройка темной темы через класс .dark */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: 'Inter', sans-serif;
 }
 
-/* Глобальные стили */
-body {
-  @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 font-sans antialiased min-h-screen transition-colors duration-300;
+/* --- ГЛОБАЛЬНЫЕ СТИЛИ --- */
+
+/* Запрещаем скролл всей страницы, чтобы приложение было ровно в экран */
+html, body, #root {
+  height: 100%;
+  height: 100dvh; /* Для мобильных браузеров (учитывает адресную строку) */
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
-/* Кастомные анимации */
+body {
+  /* Красивый градиентный фон для эффекта стекла */
+  @apply bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 antialiased;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Скрываем скроллбар, но оставляем возможность скроллить */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- СТИЛИ ДЛЯ КАЛЕНДАРЯ (react-datepicker) --- */
+
+/* Фикс z-index, чтобы календарь был поверх всего */
+.react-datepicker-popper {
+  z-index: 99999 !important;
+}
+
+/* Темная тема для календаря */
+.dark .react-datepicker {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+  font-family: inherit !important;
+}
+
+.dark .react-datepicker__header {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+.dark .react-datepicker__current-month,
+.dark .react-datepicker-time__header,
+.dark .react-datepicker-year-header {
+  color: #f9fafb !important;
+}
+
+.dark .react-datepicker__day {
+  color: #e5e7eb !important;
+}
+
+.dark .react-datepicker__day:hover {
+  background-color: #374151 !important;
+}
+
+.dark .react-datepicker__day--selected,
+.dark .react-datepicker__day--in-selecting-range,
+.dark .react-datepicker__day--in-range {
+  background-color: #4f46e5 !important;
+  color: white !important;
+}
+
+.dark .react-datepicker__day--keyboard-selected {
+  background-color: rgba(79, 70, 229, 0.4) !important;
+}
+
+/* --- АНИМАЦИИ --- */
+
 @keyframes slideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-in {
   animation: slideIn 0.3s ease forwards;
 }
 
-/* Фикс для календаря */
-.react-datepicker-popper {
-  z-index: 9999 !important;
+/* Плавное появление модалок */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Убедимся, что навигация не перекрывает */
-.glass-panel {
-  z-index: 10 !important;
-}
-
-/* Плавная анимация для вкладок */
-.nav-tabs {
-  display: flex;
-  position: relative;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 6px;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  border: 1px solid #e5e7eb;
-}
-
-/* Темная тема для вкладок */
-.dark .nav-tabs {
-  background: rgba(31, 41, 55, 0.8);
-  border-color: #374151;
-}
-
-.nav-tab-item {
-  flex: 1;
-  text-align: center;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  z-index: 1;
-  transition: color 0.2s ease;
-  border: none;
-  background: transparent;
-}
-
-/* Скользящий фон */
-.nav-tab-indicator {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  border-radius: 12px;
-  background: #f3f4f6; /* Серый цвет для светлой темы */
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
-}
-
-.dark .nav-tab-indicator {
-  background: #374151; /* Темно-серый для темной темы */
-}
-
-/* Стили для темной темы календаря */
-.dark .react-datepicker {
-  background-color: #1f2937 !important;
-  border-color: #374151 !important;
-  color: #f9fafb !important;
-}
-.dark .react-datepicker__header {
-  background-color: #111827 !important;
-  border-bottom-color: #374151 !important;
-}
-.dark .react-datepicker__current-month,
-.dark .react-datepicker-time__header,
-.dark .react-datepicker-year-header {
-  color: #f9fafb !important;
-}
-.dark .react-datepicker__day {
-  color: #e5e7eb !important;
-}
-.dark .react-datepicker__day:hover {
-  background-color: #374151 !important;
-}
-.dark .react-datepicker__day--selected {
-  background-color: #4f46e5 !important;
-  color: white !important;
+.animate-fade-in {
+  animation: fadeIn 0.2s ease forwards;
 }
